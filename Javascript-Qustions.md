@@ -164,3 +164,121 @@ When you use event bubbling
      -----------------------------------
  the event handler of element2 fires first, the event handler of element1 fires last.
 
+eventTarget.addEventListener(type,listener,[,useCapture]);
+
+## Scope  
+Javascript uses scope chains to establish the scope for a given function. There is typically one global scope, and each function defined has its own nested scope. Any function defined within another function has a local scope which is linked to the outer function. It's always the position in the source that defines the scope.
+
+An element in the scope chain is basically a Map with a pointer to its parent scope.
+
+When resolving a variable, javascript starts at the innermost scope and searches outwards.
+
+## for in loop  
+    var dictionary = {
+        "cats": [1,2,3,4,5], 
+        "dogs": [6,7,8,9,10]
+    };
+
+    var keys = [];
+    for (var key in dictionary) {
+      if (dictionary.hasOwnProperty(key)) {
+        keys.push(key);
+      }
+    }
+
+## Why is extending native objects a bad practice?  
+When you extend an object, you change its behaviour.
+
+Changing the behaviour of an object that will only be used by your own code is fine. But when you change the behaviour of something that is also used by other code there is a risk you will break that other code.
+
+## fallback function, browser detection vs feature detection  
+
+## Event delegation  
+ Event delegation allows you to avoid adding event listeners to specific nodes; instead, the event listener is added to one parent. That event listener analyzes bubbled events to find a match on child elements. 
+ 
+Event bubbling provides the foundation for event delegation in browsers. Now you can bind an event handler to a single parent element, and that handler will get executed whenever the event occurs on any of its child nodes (and any of their children in turn). This is event delegation.
+So what's the benefit?
+This is absolutely fantastic for web apps with event handlers bound to many elements, where new elements are dynamically created and/or removed in the DOM. With event delegation the number of event bindings can be drastically decreased by moving them to a common parent element, and code that dynamically creates new elements on the fly can be decoupled from the logic of binding their event handlers.
+
+Another benefit to event delegation is that the total memory footprint used by event listeners goes down (since the number of event bindings go down). It may not make much of a difference to small pages that unload often (i.e. user's navigate to different pages often). But for long-lived applications it can be significant. There are some really difficult-to-track-down situations when elements removed from the DOM still claim memory (i.e. they leak), and often this leaked memory is tied to an event binding. With event delegation you're free to destroy child elements without risk of forgetting to "unbind" their event listeners (since the listener is on the ancestor). These types of memory leaks can then be contained (if not eliminated, which is freaking hard to do sometimes. IE I'm looking at you).
+
+## slice() vs splice()  
+
+    var x = [14, 3, 77];
+    var y = x.slice(1, 2);
+    console.log(x);          // [14, 3, 77]
+    console.log(y);          // [3]
+
+    var x = [14, 3, 77]
+    var y = x.splice(1, 2)
+    console.log(x)           // [14]
+    console.log(y)           // [3, 77]
+
+## Memory  
+
+By using simple procedures: This is well know that new keyword indicates allocation. Wherever possible you can try to reuse the same object by each time by adding or modifying properties. This is also called recycling of object
+
+In case of Arrays, assigning [] is often used to clear array, but you should keep in mind that it also creates a new array and garbages the old one. To reuse the same block you should use arr.length = 0 This has the same effect but it reuses the same array object instead of creating new one.
+
+In case of functions: Sometimes our program needed to call a specific function more time or on certain intervals by using setInterval or setTimeout.
+
+ex: setTimeout(function() { doSomething() }, 10);
+You can optimize the above code by assigning the function to a permanent variable rather than spawning each time at regular intervals.
+
+    ex : var myfunc = function() { doSomething() }
+    setTimeout(myfunc, 10);
+
+## Associative Arrays  
+Many programming languages support arrays with named indexes.
+Arrays with named indexes are called associative arrays (or hashes).
+JavaScript does not support arrays with named indexes.
+In JavaScript, arrays always use numbered indexes.  
+
+If you use a named index, JavaScript will redefine the array to a standard object.
+After that, all array methods and properties will produce incorrect results.
+
+The Difference Between Arrays and Objects
+In JavaScript, arrays use numbered indexes.  
+In JavaScript, objects use named indexes.
+
+Avoid new Array()
+var points = new Array(40, 100);  // Creates an array with two elements (40 and 100)
+var points = new Array(40);       // Creates an array with 40 undefined elements !!!!!
+
+## What will be the output of code below?
+      var salary = "1000$";
+
+     (function () {
+          console.log("Original salary was " + salary);
+
+          var salary = "5000$";
+
+          console.log("My New Salary " + salary);
+     })();
+The output would be undefined, 5000$.
+
+## What is function hoisting in JavaScript? 
+In JavaScript, variable and functions are hoisted. Let's take function hoisting first. Basically, the JavaScript interpreter looks ahead to find all variable declarations and then hoists them to the top of the function where they're declared. For example:
+
+     foo(); // Here foo is still undefined 
+          var foo = function foo(){ 
+          return 12; 
+     };
+
+## What is the difference between the function declarations below?
+
+      var foo = function(){ 
+         // Some code
+      }; 
+      function bar(){ 
+         // Some code
+      };
+The main difference is the function foo is defined at run-time whereas function bar is defined at parse time. 
+https://www.codementor.io/javascript/tutorial/21-essential-javascript-tech-interview-practice-questions-answers
+
+
+What will be the output of the code below?
+
+ // NFE (Named Function Expression 
+ var foo = function bar(){ return 12; };
+ typeof bar(); 
