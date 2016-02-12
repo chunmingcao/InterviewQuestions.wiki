@@ -45,3 +45,5 @@
 	alert(typeof myNullVar ); // alerts the string "object"
 	alert(myNullVar  instanceof Object); // alerts "false"
 	So really in my opinion it would depend on what type of possible data you are checking.
+
+So, if you’re dealing with primitive objects, use typeof to distinguish them. Because typeof returns "function" for functions, it can also be useful for checking if an object member or a function argument is a function. If you’re working out the constructor of an object, use its constructor property. And if you’re dealing with lengthy inheritance chains, and you want to find out whether an object inherits from a certain constructor, use instanceof.
