@@ -8,3 +8,5 @@ It as well creates Model abstraction which makes it easier to work with, so it l
 There is more concepts like middleware, plugins, population, validation and more, please check here: http://mongoosejs.com/docs/guide.html
 
 Personally, I prefer mongo-native as it is more consistent with official 10gen mongo docs and does not creates abstractions that always cost of some limits and rules that you will have to follow.
+
+http://stackoverflow.com/questions/18531696/why-do-we-need-what-advantages-to-use-mongoose
